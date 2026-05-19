@@ -93,3 +93,11 @@ addMenu({
     permission: '',
 	subMenus: [],
 })
+
+addMenu({
+	id: '_TKA_MN_DPE',
+	route: '/pembayaran-ewallet',
+    label: 'PembayaranEWallet',
+    permission: '',
+	subMenus: [],
+})

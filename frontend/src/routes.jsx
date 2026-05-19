@@ -10,6 +10,7 @@ import akunPenggunaRoutes from "@/akunPengguna/routes";
 import pembayaranRoutes from "@/pembayaran/routes";
 import manajemenPesananRoutes from "@/manajemenPesanan/routes";
 import preOrderRoutes from "@/preOrder/routes";
+import pembayaranEWalletRoutes from "@/pembayaranEWallet/routes";
 
 const GlobalRoutes = () => {
   const router = useRoutes([
@@ -24,6 +25,7 @@ const GlobalRoutes = () => {
 	...pembayaranRoutes, 
 	...manajemenPesananRoutes, 
 	...preOrderRoutes, 
+	...pembayaranEWalletRoutes, 
   ])
   return router
 }

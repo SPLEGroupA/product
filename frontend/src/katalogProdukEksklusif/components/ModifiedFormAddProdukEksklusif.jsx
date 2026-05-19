@@ -61,13 +61,13 @@ const ModifiedFormAddProdukEksklusif = ({
 		  formFields={[
 	
 	      <Controller
-	        key="is_eksklusif"
-	        name="is_eksklusif"
+	        key="label_eksklusif"
+	        name="label_eksklusif"
 	        control={control}
 	        render={({ field, fieldState }) => (
 	        <InputField
-	          label="Is Eksklusif"
-	          placeholder="Masukkan is eksklusif"
+	          label="Label Eksklusif"
+	          placeholder="Masukkan label eksklusif"
 	          fieldState={fieldState}
 	          {...field}
 	          isRequired={false}

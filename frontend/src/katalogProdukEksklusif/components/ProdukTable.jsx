@@ -15,10 +15,10 @@ const ProdukTable = ({ listProdukEksklusif,
   	  items={[listProdukEksklusif]}
   	  itemsAttrs={[
           {
-            id: "isEksklusif",
+            id: "labelEksklusif",
             condition: "",
-            label: "Is Eksklusif",
-            featureName: "is_eksklusif",
+            label: "Label Eksklusif",
+            featureName: "label_eksklusif",
             editable: false
           }
   ]}

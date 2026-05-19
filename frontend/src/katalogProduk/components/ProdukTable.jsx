@@ -31,7 +31,6 @@ const ProdukTable = ({ listProduk,
 
 	}) => {
   const { checkPermission } = useAuth();
-  const navigate = useNavigate();
   const [selectedUpdateProduk, setSelectedUpdateProduk] = React.useState(null);
   const [selectedKonfirmasiHapusProduk, setSelectedKonfirmasiHapusProduk] = React.useState(null);
   const [showModalUpdateProduk, setShowModalUpdateProduk] = React.useState(false);
@@ -60,7 +59,6 @@ const ProdukTable = ({ listProduk,
     const cleanData = cleanFormData(data)
     updateKatalogProduk({
       ...cleanData,
-      id_produk: selectedUpdateProduk?.id_produk,
     })
     .then(({ data: { data } }) => {
      navigate(`/katalogproduk`)

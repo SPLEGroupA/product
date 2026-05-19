@@ -31,7 +31,6 @@ const AkunTable = ({ listAkun,
 
 	}) => {
   const { checkPermission } = useAuth();
-  const navigate = useNavigate();
   const [selectedUpdateAkun, setSelectedUpdateAkun] = React.useState(null);
   const [selectedKonfirmasiHapusAkun, setSelectedKonfirmasiHapusAkun] = React.useState(null);
   const [showModalUpdateAkun, setShowModalUpdateAkun] = React.useState(false);
@@ -60,7 +59,6 @@ const AkunTable = ({ listAkun,
     const cleanData = cleanFormData(data)
     updateAkunPengguna({
       ...cleanData,
-      id_akun: selectedUpdateAkun?.id_akun,
     })
     .then(({ data: { data } }) => {
      navigate(`/akunpengguna`)

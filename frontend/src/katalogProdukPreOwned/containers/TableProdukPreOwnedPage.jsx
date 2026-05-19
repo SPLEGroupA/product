@@ -45,7 +45,12 @@ useEffect(() => {
 		buttons={
 			<>
 			<Layouts.ViewContainerButtonLayout>
-			  	
+			  	<Link to={`/katalogprodukpreowned/add
+			  	`}>
+			  		<Button id="_TKA_DE_PO_TBL_add" className="p-2" variant="primary">
+			  		  Add Produk PreOwned
+			  		</Button>
+			  	</Link>
 			
 			  </Layouts.ViewContainerButtonLayout>
 			</>
