@@ -1,18 +1,22 @@
-import React from 'react'
+import React from "react";
+import PropTypes from "prop-types";
 import { Link } from "react-router";
 
-const Brand = ({ onCLick, isMobileFirst, logoSrc }) => {
-  const className = 'font-semibold normal-case text-xl flex items-center gap-2' + (isMobileFirst ? ' p-0 no-underline' : '')
+const Brand = ({ onCLick, isMobileFirst }) => {
+  const className =
+    "btn-ghost normal-case text-xl" +
+    (isMobileFirst ? " p-0 no-underline font-semibold" : " btn");
 
   return (
-    <Link
-      to={'/'}
-      onClick={onCLick}
-      className={className}
-    >
-      {logoSrc ? <img src={logoSrc} className='h-[1.1lh]' /> : 'Toko Anime'}
+    <Link to={"/"} onClick={onCLick} className={className}>
+      BisaKita
     </Link>
-  )
-}
+  );
+};
 
-export default Brand
+Brand.propTypes = {
+  onCLick: PropTypes.func.isRequired,
+  isMobileFirst: PropTypes.bool.isRequired,
+};
+
+export default Brand;
