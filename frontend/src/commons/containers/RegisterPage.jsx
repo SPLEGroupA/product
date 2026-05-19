@@ -1,45 +1,58 @@
-import { useAuth } from "@/commons/auth";
-import { Button, InputField } from "@/commons/components";
-import React, { useEffect, useRef } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useAuth } from '@/commons/auth'
+import { Button, InputField } from '@/commons/components'
+import React, { useContext, useEffect, useRef } from 'react'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, Navigate, useNavigate, useLocation } from "react-router";
 
 const RegisterPage = () => {
-  const { loginGoogle, isAuthenticated, registerPassword, googleAuthStatus, initializeGoogleAuth } = useAuth();
-  const { control, handleSubmit } = useForm();
-  const { state } = useLocation();
-  const navigate = useNavigate();
+  const { 
+    loginGoogle, 
+    isAuthenticated, 
+    registerPassword, 
+    googleAuthStatus, 
+    initializeGoogleAuth 
+  } = useAuth()
+  const { control, handleSubmit } = useForm()
+  const { state } = useLocation()
+  const navigate = useNavigate()
   const googleButtonRef = useRef(null);
 
-  const registerWithPassword = (data) => {
-    registerPassword(data);
-    navigate(state);
-  };
+  const registerWithPassword = data => {
+    registerPassword(data)
+    navigate(state)
+  }
 
   const handleGoogleLogin = () => {
     loginGoogle();
   };
 
   useEffect(() => {
-    // Make sure Google is initialized first
+    // Pastikan Google sudah diinisialisasi terlebih dahulu
     if (googleAuthStatus === "LOADED" && window.google && window.google.accounts) {
       initializeGoogleAuth();
       
-      // Then render the button
+      // Kemudian render tombol
       if (googleButtonRef.current) {
-        window.google.accounts.id.renderButton(googleButtonRef.current, {
-          theme: "outline",
-          size: "large",
-          type: "standard",
-          text: "signup_with",
-          width: googleButtonRef.current.offsetWidth,
-        });
+        googleButtonRef.current.innerHTML = '';
+        
+        window.google.accounts.id.renderButton(
+          googleButtonRef.current,
+          { 
+            theme: "outline", 
+            size: "large",
+            type: "standard",
+            text: "signup_with",
+            shape: "rectangular",
+            width: googleButtonRef.current.offsetWidth,
+            logo_alignment: "center"
+          }
+        );
       }
     }
   }, [googleAuthStatus, initializeGoogleAuth]);
 
   if (isAuthenticated) {
-    return <Navigate to="/" />;
+    return <Navigate to="/" />
   }
 
   return (
@@ -90,7 +103,7 @@ const RegisterPage = () => {
               Daftar
             </Button>
             <div className="text-center text-sm text-neutral/70 mt-1">
-              Sudah punya akun?{" "}
+              Sudah punya akun?{' '}
               <Link to="/login" className="btn-link normal-case">
                 Log in
               </Link>
@@ -99,7 +112,7 @@ const RegisterPage = () => {
             
             {/* Google custom button container */}
             <div ref={googleButtonRef} className="w-full">
-              {/* Fallback button if Google button fails to render */}
+              {/* Fallback button jika tombol Google gagal render */}
               {googleAuthStatus !== "LOADED" && (
                 <Button onClick={handleGoogleLogin} className="w-full">
                   Daftar dengan Google
@@ -110,7 +123,7 @@ const RegisterPage = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default RegisterPage;
+export default RegisterPage

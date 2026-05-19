@@ -1,12 +1,7 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React from 'react'
 
-const TableHead = (props) => {
-  return <thead>{props.children}</thead>;
-};
+const TableHead = props => {
+  return <thead>{props.children}</thead>
+}
 
-TableHead.propTypes = {
-  children: PropTypes.node.isRequired,
-};
-
-export default TableHead;
+export default TableHead

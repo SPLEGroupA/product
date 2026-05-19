@@ -3,7 +3,7 @@ import React from 'react';
 import TableProdukWithRatingPage from './containers/TableProdukWithRatingPage'
 import AddReviewPage from './containers/AddReviewPage'
 
-const reviewRatingRoutes = [
+const reviewDanRatingRoutes = [
 { 
     path: "/katalogproduk-rating",
     element: <TableProdukWithRatingPage />,
@@ -16,4 +16,4 @@ const reviewRatingRoutes = [
 
 ]
 
-export default reviewRatingRoutes
+export default reviewDanRatingRoutes

@@ -1,12 +1,6 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React from 'react'
 
-const TableBody = (props) => {
-  return <tbody>{props.children}</tbody>;
-};
-
-TableBody.propTypes = {
-  children: PropTypes.node.isRequired,
-};
-
-export default TableBody;
+const TableBody = props => {
+  return <tbody>{props.children}</tbody>
+}
+export default TableBody

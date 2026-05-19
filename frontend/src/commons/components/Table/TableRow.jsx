@@ -1,13 +1,7 @@
-import React from "react";
-import PropTypes from "prop-types";
+import React from 'react'
 
 const TableRow = ({ onClick, children }) => {
-  return <tr onClick={onClick}>{children}</tr>;
-};
+  return <tr onClick={onClick}>{children}</tr>
+}
 
-TableRow.propTypes = {
-  onClick: PropTypes.func,
-  children: PropTypes.node.isRequired,
-};
-
-export default TableRow;
+export default TableRow

@@ -1,6 +1,6 @@
 # WinVMJ Generated Dockerfile
-# Product: Core
-# Context: src-gen/Core/ (same level as docker-compose.yml)
+# Product: LoyaltyCore
+# Context: src-gen/LoyaltyCore/ (same level as docker-compose.yml)
 
 # Stage 1: Download Gradle dependencies (needs full project context)
 FROM gradle:8.5-jdk17 AS builder
@@ -27,7 +27,7 @@ COPY . .
 COPY --from=builder /app/deps/ ./jars/
 
 # Move product JARs and lib JARs (includes monitoring module) to jars folder
-RUN mv tokoonlineanimepl.product.core/*.jar ./jars/ 2>/dev/null || true && \
+RUN mv tokoonlineanimepl.product.loyaltycore/*.jar ./jars/ 2>/dev/null || true && \
     mv lib/*.jar ./jars/ 2>/dev/null || true
 
 # Set permissions
@@ -39,4 +39,4 @@ USER winvmj
 EXPOSE 7776
 
 # Run the application
-CMD ["java", "-cp", "jars/*:.", "tokoonlineanimepl.product.core.Core"]
+CMD ["java", "-cp", "jars/*:.", "tokoonlineanimepl.product.loyaltycore.LoyaltyCore"]

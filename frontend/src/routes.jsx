@@ -5,11 +5,7 @@ import roleRoutes from "@/role/routes";
 import staticPageRoutes from "@/staticPage/routes";
 import homeRoutes from "@/home/routes";
 import katalogProdukRoutes from "@/katalogProduk/routes";
-import keranjangBelanjaRoutes from "@/keranjangBelanja/routes";
 import akunPenggunaRoutes from "@/akunPengguna/routes";
-import pembayaranRoutes from "@/pembayaran/routes";
-import manajemenPesananRoutes from "@/manajemenPesanan/routes";
-import preOrderRoutes from "@/preOrder/routes";
 
 const GlobalRoutes = () => {
   const router = useRoutes([
@@ -19,11 +15,7 @@ const GlobalRoutes = () => {
 	...roleRoutes,
 	...homeRoutes, 
 	...katalogProdukRoutes, 
-	...keranjangBelanjaRoutes, 
 	...akunPenggunaRoutes, 
-	...pembayaranRoutes, 
-	...manajemenPesananRoutes, 
-	...preOrderRoutes, 
   ])
   return router
 }

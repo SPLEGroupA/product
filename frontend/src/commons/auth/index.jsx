@@ -178,19 +178,9 @@ export const AuthProvider = ({ children }) => {
     });
     var status = data["status"];
     var tokenId = data["data"]["data"] ? data["data"]["data"]["token"] : [];
-    var allowedPermissions = data["data"]["data"]
-      ? data["data"]["data"]["allowedPermissions"]
-      : [];
-    var tokenKeepLogin = data["data"]["data"]
-      ? data["data"]["data"]["token_keep_login"]
-      : [];
-    if (
-      tokenId == [] ||
-      !tokenId ||
-      tokenKeepLogin == [] ||
-      !tokenKeepLogin ||
-      status != 200
-    ) {
+    var allowedPermissions = data["data"]["data"] ? data["data"]["data"]["allowedPermissions"] : [];
+    var tokenKeepLogin = data["data"]["data"] ? data["data"]["data"]["token_keep_login"] : [];
+    if (tokenId == [] || !tokenId || tokenKeepLogin == [] || !tokenKeepLogin || status != 200) {
       return;
     }
     login(tokenId, tokenKeepLogin);
@@ -205,20 +195,10 @@ export const AuthProvider = ({ children }) => {
     });
     var status = data["status"];
     var tokenId = data["data"]["data"] ? data["data"]["data"]["token"] : [];
-    var allowedPermissions = data["data"]["data"]
-      ? data["data"]["data"]["allowedPermissions"]
-      : [];
-    var tokenKeepLogin = data["data"]["data"]
-      ? data["data"]["data"]["token_keep_login"]
-      : [];
+    var allowedPermissions = data["data"]["data"] ? data["data"]["data"]["allowedPermissions"] : [];
+    var tokenKeepLogin = data["data"]["data"] ? data["data"]["data"]["token_keep_login"] : [];
 
-    if (
-      tokenId == [] ||
-      !tokenId ||
-      tokenKeepLogin == [] ||
-      !tokenKeepLogin ||
-      status != 200
-    ) {
+    if (tokenId == [] || !tokenId || tokenKeepLogin == [] || !tokenKeepLogin || status != 200) {
       return;
     }
 

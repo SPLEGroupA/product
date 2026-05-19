@@ -8,6 +8,7 @@ import environment from "@/commons/utils/environment";
 import { Button } from "@/commons/components";
 import { FiEdit } from "react-icons/fi";
 import { useAuth } from "@/commons/auth";
+import data from "../data/static-page-db.json";
 
 const StaticPageDetail = ({ slug = "" }) => {
   const { staticPageId } = useParams();
@@ -35,20 +36,29 @@ const StaticPageDetail = ({ slug = "" }) => {
 
     const fetchData = async () => {
       try {
-        const response = await axios.get(
-          `${environment.staticServerApi}/static-data/${slug || staticPageId}`,
-        );
-        setStyleElement(response.data.cssData);
-        setHtmlData(response.data.htmlData);
+        let staticPage;
+        let staticPages;
+        if (localStorage.getItem("static-page-db")) {
+          const storedData = localStorage.getItem("static-page-db");
+          staticPages = JSON.parse(storedData);          
+        } else {
+          staticPages = data;
+        }
+        const key = slug || staticPageId;
+        staticPage = staticPages["static-data"].find((item => item.id === key));
+                
+        if (!staticPage) {
+          throw new Error("Static page not found");
+        }
+        setStyleElement(staticPage.cssData);
+        setHtmlData(staticPage.htmlData);
         setIsLoading(false);
         setIsError(false);
         setErrorMessage("");
       } catch (e) {
         setIsLoading(false);
         setIsError(true);
-        setErrorMessage(
-          e?.response?.statusText || "Failed, please try again later!",
-        );
+        setErrorMessage(e?.response?.statusText || "Failed, please try again later!");
       }
     };
 

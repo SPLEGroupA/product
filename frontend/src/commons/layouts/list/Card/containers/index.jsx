@@ -2,8 +2,9 @@ import React, { useEffect, useState, useMemo } from "react";
 import PropTypes from "prop-types";
 import { Spinner } from "@/commons/components";
 
-const ListContainerCardLayout = ({ 
-  title, 
+const ListContainerCardLayout = ({
+  title,
+  singularName,
   isLoading,
   items,
   itemId,
@@ -60,7 +61,7 @@ const ListContainerCardLayout = ({
           <div className="py-8 text-center">
             <Spinner />
           </div>
-        ) : items?.every((collection) => collection?.length) ? (
+        ) : items?.every(collection => collection?.length) ? (
           children
         ) : (
           <div className="py-8 text-center">

@@ -198,7 +198,7 @@ Wishlist
 
 
 
-ReviewRating
+ReviewDanRating
 	tes1 Table Produk With Rating Page
 	tes1 Add Review Page
 

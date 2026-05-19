@@ -1,5 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
+
 import { Table } from "@/commons/components";
 import ReportRow from "./ReportRow";
 
@@ -8,12 +8,12 @@ const ListComponentReportLayout = ({ items, itemsAttrs }) => {
     <div className="card bg-base-100">
       <div className="card-body p-0 sm:p-8 border sm:border-none">
         <Table compact>
-          {items?.map((collection, i) =>
+          {items?.map((collection) =>
             collection ? (
-              <ReportRow items={collection} itemsAttrs={itemsAttrs} key={i} />
+              <ReportRow items={collection} itemsAttrs={itemsAttrs} />
             ) : (
-              <div className="py-8 text-center" key={i}>
-                Tidak ada data untuk ditampilkan
+              <div className="py-8 text-center">
+              Tidak ada data untuk ditampilkan
               </div>
             )
           )}
@@ -21,11 +21,6 @@ const ListComponentReportLayout = ({ items, itemsAttrs }) => {
       </div>
     </div>
   );
-};
-
-ListComponentReportLayout.propTypes = {
-  items: PropTypes.array.isRequired,
-  itemsAttrs: PropTypes.array.isRequired,
 };
 
 export default ListComponentReportLayout;

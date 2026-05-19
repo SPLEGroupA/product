@@ -1,19 +1,19 @@
-import React from "react";
+import React from 'react'
 import {
   GrFacebookOption,
   GrInstagram,
   GrTwitter,
   GrYoutube,
-} from "react-icons/gr";
-import Brand from "../Brand";
+} from 'react-icons/gr'
+import Brand from '../Brand'
 import loadPlugin from "@/pluginLoader";
 
 const assetsPlugin = loadPlugin("assets");
 
-const footerLogoSrc = assetsPlugin?.logo?.('footer');
+const footerLogoSrc = assetsPlugin?.logo?.('footer')
 const logoSrc = footerLogoSrc !== undefined
   ? footerLogoSrc
-  : assetsPlugin?.logo?.('navbar');
+  : assetsPlugin?.logo?.('navbar')
 
 const Footer = () => {
   return (
@@ -37,7 +37,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

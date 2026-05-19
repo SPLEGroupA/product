@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router";
 import { hasValidPermission } from ".";
-import { Icon } from "@/icons"
+import { Icon } from "@/icons";
 
 const MenuItem = ({ id, route, label, permission, subMenus, isCollapsed, checkPermission }) => {
   const isVisible = useMemo(() => {

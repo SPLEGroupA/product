@@ -1,6 +1,4 @@
-import React from "react";
-import PropTypes from "prop-types";
-
+import React from 'react'
 const ListItem = ({ onClick, variant, children }) => {
   return (
     <li
@@ -10,13 +8,7 @@ const ListItem = ({ onClick, variant, children }) => {
     >
       {children}
     </li>
-  );
-};
+  )
+}
 
-ListItem.propTypes = {
-  onClick: PropTypes.func,
-  variant: PropTypes.object,
-  children: PropTypes.node.isRequired,
-};
-
-export default ListItem;
+export default ListItem

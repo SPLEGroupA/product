@@ -1,8 +1,7 @@
 import React from "react";
 import { Spinner } from "@/commons/components";
-import PropTypes from "prop-types";
 
-const FormContainerLayout = ({ isLoading = false, children }) => {
+const FormContainerLayout = ({ isLoading = false, singularName, children }) => {
   return (
     <div>
       {isLoading ? (
@@ -14,11 +13,6 @@ const FormContainerLayout = ({ isLoading = false, children }) => {
       )}
     </div>
   );
-};
-
-FormContainerLayout.propTypes = {
-  isLoading: PropTypes.bool,
-  children: PropTypes.node.isRequired,
 };
 
 export default FormContainerLayout;

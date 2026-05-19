@@ -31,7 +31,6 @@ const PreOrderTable = ({ listPreOrder,
 
 	}) => {
   const { checkPermission } = useAuth();
-  const navigate = useNavigate();
   const [selectedUpdatePreOrder, setSelectedUpdatePreOrder] = React.useState(null);
   const [selectedKonfirmasiHapusPreOrder, setSelectedKonfirmasiHapusPreOrder] = React.useState(null);
   const [showModalUpdatePreOrder, setShowModalUpdatePreOrder] = React.useState(false);
@@ -60,7 +59,6 @@ const PreOrderTable = ({ listPreOrder,
     const cleanData = cleanFormData(data)
     updatePreOrder({
       ...cleanData,
-      id_preorder: selectedUpdatePreOrder?.id_preorder,
     })
     .then(({ data: { data } }) => {
      navigate(`/preorder`)

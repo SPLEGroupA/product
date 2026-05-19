@@ -1,4 +1,4 @@
-Kode sumber aplikasi React ini dihasilkan oleh [IFML UI Generator](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/ifml-ui-generator) menggunakan [template Standard](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/ifml-ui-generator/-/tree/staging/ifml.ui.generator/app_example/template_standard).
+Kode sumber aplikasi React ini dihasilkan oleh [IFML UI Generator](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/ifml-ui-generator) menggunakan [template Desk](https://gitlab.com/RSE-Lab-Fasilkom-UI/PricesIDE/ifml-ui-generator/-/tree/staging/ifml.ui.generator/app_example/template_desk).
 
 ## Memulai
 
