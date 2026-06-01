@@ -23,7 +23,7 @@ const DetailKatalogProdukEksklusif = ({ data }) => {
       variantValue={data.label_eksklusif}
       onDelete={konfirmasi}
       deleteTitle="Konfirmasi Hapus Katalog Produk Eksklusif"
-      enablePreOrder
+      enableCustomerActions
     />
   );
 };

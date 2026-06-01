@@ -5,7 +5,8 @@ import roleRoutes from "@/role/routes";
 import staticPageRoutes from "@/staticPage/routes";
 import homeRoutes from "@/home/routes";
 import katalogProdukRoutes from "@/katalogProduk/routes";
-import preOrderRoutes from "@/preOrder/routes";
+import wishlistRoutes from "@/wishlist/routes";
+import reviewAndRatingRoutes from "@/reviewAndRating/routes";
 import katalogProdukEksklusifRoutes from "@/katalogProdukEksklusif/routes";
 import katalogProdukPreOwnedRoutes from "@/katalogProdukPreOwned/routes";
 
@@ -17,7 +18,8 @@ const GlobalRoutes = () => {
 	...roleRoutes,
 	...homeRoutes, 
 	...katalogProdukRoutes, 
-	...preOrderRoutes, 
+	...wishlistRoutes,
+	...reviewAndRatingRoutes,
 	...katalogProdukEksklusifRoutes, 
 	...katalogProdukPreOwnedRoutes, 
   ])

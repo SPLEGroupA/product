@@ -16,7 +16,7 @@ const EXCLUSIVE_LABEL_OPTIONS = [
   { value: "Limited Edition", label: "Limited Edition" },
   { value: "Collector Item", label: "Collector Item" },
   { value: "Sangat Eksklusif", label: "Sangat Eksklusif" },
-  { value: "Pre-Order Bonus", label: "Pre-Order Bonus" },
+  { value: "Review Highlight", label: "Review Highlight" },
   { value: "Flash Sale", label: "Flash Sale" },
   { value: "Event Convention", label: "Event Convention" },
   { value: "Seasonal Drop", label: "Seasonal Drop" },

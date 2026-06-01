@@ -74,9 +74,17 @@ addMenu({
 })
 
 addMenu({
-	id: '_S1GPAl0CEfGELYfcAyZ6kQ',
-	route: '/preorder',
-    label: 'Pre-Order',
+	id: 'review-rating',
+	route: '/reviewandrating',
+    label: 'Review',
+    permission: '',
+	subMenus: [],
+})
+
+addMenu({
+	id: 'wishlist',
+	route: '/wishlist',
+    label: 'Wishlist',
     permission: '',
 	subMenus: [],
 })

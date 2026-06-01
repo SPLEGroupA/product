@@ -104,10 +104,10 @@ const TableRowLayout = ({
             <TableCell
               key={itemsAttr.id}
               id={itemsAttr.id}
-              isHiddenMobile={itemsAttr.condition.includes("isHiddenMobile")}
+              isHiddenMobile={itemsAttr.condition?.includes("isHiddenMobile")}
             >
               <div className="bg-gray-100 rounded-md border border-gray-200">
-                {itemsAttr.condition.includes("isCurrency") ? (
+                {itemsAttr.condition?.includes("isCurrency") ? (
                   <CurrencyInput
                     id={itemsAttr.id}
                     name={item[itemsAttr.featureName]}
@@ -143,9 +143,9 @@ const TableRowLayout = ({
             <TableCell
               key={itemsAttr.id}
               id={itemsAttr.id}
-              isCurrency={itemsAttr.condition.includes("isCurrency")}
-              isFile={itemsAttr.condition.includes("isFile")}
-              isHiddenMobile={itemsAttr.condition.includes("isHiddenMobile")}
+              isCurrency={itemsAttr.condition?.includes("isCurrency")}
+              isFile={itemsAttr.condition?.includes("isFile")}
+              isHiddenMobile={itemsAttr.condition?.includes("isHiddenMobile")}
             >
               {item[itemsAttr.featureName]}
             </TableCell>

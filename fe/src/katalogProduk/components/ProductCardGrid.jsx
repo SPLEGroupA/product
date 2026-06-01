@@ -40,7 +40,7 @@ const ProductCardGrid = ({
   basePath,
   badgeLabel,
   badgeFeatureName,
-  enablePreOrder = false,
+  enableCustomerActions = false,
 }) => {
   const { isAuthenticated, checkPermission } = useAuth();
   const isAdministrator = checkPermission("administrator");
@@ -96,14 +96,10 @@ const ProductCardGrid = ({
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {currentItems.map((product) => {
           const badgeValue = badgeFeatureName ? product[badgeFeatureName] : null;
-          const showPreOrder = enablePreOrder && isAuthenticated && !isAdministrator;
+          const showCustomerActions = enableCustomerActions && isAuthenticated && !isAdministrator;
           const showEdit = isAdministrator;
           const actionGridClass =
-            showPreOrder && showEdit
-              ? "grid-cols-[1fr_1.25fr_1fr]"
-              : showPreOrder || showEdit
-                ? "grid-cols-2"
-                : "grid-cols-1";
+            showCustomerActions ? "grid-cols-[1fr_1fr_1fr]" : showEdit ? "grid-cols-2" : "grid-cols-1";
 
           return (
             <article
@@ -154,9 +150,14 @@ const ProductCardGrid = ({
                   <Link className="min-w-0" to={`${basePath}/${product.id_produk}`}>
                     <Button className="w-full px-2" size="sm" variant="secondary">Detail</Button>
                   </Link>
-                  {showPreOrder && (
-                    <Link className="min-w-0" to={`/preorder/add?produk_ref=${product.base_id_produk ?? product.id_produk}`}>
-                      <Button className="w-full px-2" size="sm" variant="primary">Pre-Order</Button>
+                  {showCustomerActions && (
+                    <Link className="min-w-0" to={`/wishlist/add?produk_ref=${product.base_id_produk ?? product.id_produk}`}>
+                      <Button className="w-full px-2" size="sm" variant="primary">Wishlist</Button>
+                    </Link>
+                  )}
+                  {showCustomerActions && (
+                    <Link className="min-w-0" to={`/reviewandrating/add?produk_ref=${product.base_id_produk ?? product.id_produk}`}>
+                      <Button className="w-full px-2" size="sm" variant="secondary">Review</Button>
                     </Link>
                   )}
                   {showEdit && (

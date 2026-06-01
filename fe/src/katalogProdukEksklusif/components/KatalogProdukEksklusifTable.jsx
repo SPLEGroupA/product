@@ -8,7 +8,7 @@ const KatalogProdukEksklusifTable = ({
       items={katalogprodukeksklusif}
       basePath="/katalogprodukeksklusif"
       badgeFeatureName="label_eksklusif"
-      enablePreOrder
+      enableCustomerActions
     />
   )
 };

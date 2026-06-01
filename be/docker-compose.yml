@@ -1,14 +1,14 @@
 # WinVMJ Generated Docker Compose (Local Dev)
-# Product: KatalogPreOrder
+# Product: Katalogreviewratingwishlist
 
 version: '3.8'
 
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: katalogpreorder-postgres
+    container_name: katalogreviewratingwishlist-postgres
     environment:
-      POSTGRES_DB: katalogpreorder
+      POSTGRES_DB: katalogreviewratingwishlist
       POSTGRES_USER: ${AMANAH_DB_USERNAME:-postgres}
       POSTGRES_PASSWORD: ${AMANAH_DB_PASSWORD:-postgres123}
     ports:
@@ -16,7 +16,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - katalogpreorder-network
+      - katalogreviewratingwishlist-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -27,24 +27,24 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: katalogpreorder-backend
+    container_name: katalogreviewratingwishlist-backend
     environment:
       AMANAH_HOST_BE: ${AMANAH_HOST_BE:-0.0.0.0}
       AMANAH_PORT_BE: ${AMANAH_PORT_BE:-7776}
-      AMANAH_DB_URL: ${AMANAH_DB_URL:-jdbc:postgresql://postgres:5432/katalogpreorder}
+      AMANAH_DB_URL: ${AMANAH_DB_URL:-jdbc:postgresql://postgres:5432/katalogreviewratingwishlist}
       AMANAH_DB_USERNAME: ${AMANAH_DB_USERNAME:-postgres}
       AMANAH_DB_PASSWORD: ${AMANAH_DB_PASSWORD:-postgres123}
     ports:
       - "${HOST_PORT_BE:-7776}:${AMANAH_PORT_BE:-7776}"
     networks:
-      - katalogpreorder-network
+      - katalogreviewratingwishlist-network
     depends_on:
       postgres:
         condition: service_healthy
     restart: unless-stopped
 
 networks:
-  katalogpreorder-network:
+  katalogreviewratingwishlist-network:
     driver: bridge
 
 volumes:

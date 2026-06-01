@@ -21,7 +21,7 @@ const DetailKatalogProduk = ({ data }) => {
       basePath="/katalogproduk"
       onDelete={konfirmasi}
       deleteTitle="Konfirmasi Hapus Katalog Produk"
-      enablePreOrder
+      enableCustomerActions
     />
   );
 };

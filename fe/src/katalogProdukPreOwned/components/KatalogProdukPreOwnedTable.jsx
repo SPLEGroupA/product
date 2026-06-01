@@ -9,7 +9,7 @@ const KatalogProdukPreOwnedTable = ({
       basePath="/katalogprodukpreowned"
       badgeLabel="Kondisi"
       badgeFeatureName="kondisi"
-      enablePreOrder
+      enableCustomerActions
     />
   )
 };

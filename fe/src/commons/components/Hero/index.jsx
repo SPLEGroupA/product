@@ -12,21 +12,21 @@ const Hero = ({ banner }) => {
       <div className="hero-content w-full justify-start px-6 text-left text-neutral-content sm:px-12 lg:px-24">
         <div className="max-w-2xl">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-rose-100">
-            Anime Collectibles Pre-Order
+            Anime Product Catalog
           </p>
           <h1 className="mb-5 text-4xl font-bold leading-tight sm:text-6xl">
-            Akiba Reserve
+            AniShelf
           </h1>
           <p className="mb-7 max-w-xl text-base leading-7 text-slate-100 sm:text-lg">
-            Temukan katalog figure, merchandise eksklusif, dan produk pre-owned pilihan dalam satu tempat.
+            Jelajahi katalog produk anime, simpan koleksi incaran, dan baca review dari sesama penggemar.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link to="/katalogproduk">
               <button className="btn btn-primary">Lihat Katalog</button>
             </Link>
-            <Link to="/preorder">
+            <Link to="/wishlist">
               <button className="btn border-white/70 bg-white/10 text-white hover:bg-white hover:text-slate-950">
-                Pre-Order Saya
+                Wishlist Saya
               </button>
             </Link>
           </div>

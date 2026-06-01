@@ -29,11 +29,11 @@ const ProductDetailView = ({
   variantValue,
   onDelete,
   deleteTitle,
-  enablePreOrder = false,
+  enableCustomerActions = false,
 }) => {
   const { isAuthenticated, checkPermission } = useAuth();
   const isAdministrator = checkPermission("administrator");
-  const showPreOrderAction = enablePreOrder && isAuthenticated && !isAdministrator;
+  const showCustomerActions = enableCustomerActions && isAuthenticated && !isAdministrator;
   const [showDeleteModal, setShowDeleteModal] = React.useState(false);
 
   const specs = [
@@ -131,12 +131,19 @@ const ProductDetailView = ({
               </p>
             </section>
 
-            {(showPreOrderAction || isAdministrator) && (
+            {(showCustomerActions || isAdministrator) && (
               <div className="mt-auto flex flex-wrap justify-end gap-2">
-                {showPreOrderAction && (
-                  <Link to={`/preorder/add?produk_ref=${data.base_id_produk ?? data.id_produk}`}>
+                {showCustomerActions && (
+                  <Link to={`/wishlist/add?produk_ref=${data.base_id_produk ?? data.id_produk}`}>
                     <Button size="sm" variant="primary">
-                      Pre-Order Now
+                      Tambah Wishlist
+                    </Button>
+                  </Link>
+                )}
+                {showCustomerActions && (
+                  <Link to={`/reviewandrating/add?produk_ref=${data.base_id_produk ?? data.id_produk}`}>
+                    <Button size="sm" variant="secondary">
+                      Tulis Review
                     </Button>
                   </Link>
                 )}

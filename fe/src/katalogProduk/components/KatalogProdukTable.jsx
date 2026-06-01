@@ -7,7 +7,7 @@ const KatalogProdukTable = ({
     <ProductCardGrid
       items={listKatalogProduk}
       basePath="/katalogproduk"
-      enablePreOrder
+      enableCustomerActions
     />
   )
 };

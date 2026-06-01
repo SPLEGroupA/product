@@ -23,7 +23,7 @@ const DetailKatalogProdukPreOwned = ({ data }) => {
       variantValue={data.kondisi}
       onDelete={konfirmasi}
       deleteTitle="Konfirmasi Hapus Katalog Produk Pre-Owned"
-      enablePreOrder
+      enableCustomerActions
     />
   );
 };
