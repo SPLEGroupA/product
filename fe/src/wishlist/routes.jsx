@@ -28,7 +28,7 @@ const wishlistRoutes = [
 {
     path: "/wishlist/:id_wishlist/edit",
     element: (
-      <RequireAuth permissionNeeded="administrator">
+      <RequireAuth>
         <EditWishlistPage />
       </RequireAuth>
     ),

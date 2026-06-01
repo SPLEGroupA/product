@@ -7,7 +7,7 @@ import * as Layouts from "@/commons/layouts";
 import { FiExternalLink } from "react-icons/fi";
 
 const ReviewAndRatingTable = ({ listReviewAndRating = [], productLookup = {} }) => {
-  const { checkPermission } = useAuth();
+  const { checkPermission, currentUser } = useAuth();
   const isAdministrator = checkPermission("administrator");
   const navigate = useNavigate();
   const items = listReviewAndRating.map((item) => ({
@@ -41,7 +41,7 @@ const ReviewAndRatingTable = ({ listReviewAndRating = [], productLookup = {} }) 
         <Link to={`/reviewandrating/${item.id_review}`}>
           <Button size="sm" variant="primary">Detail</Button>
         </Link>,
-        isAdministrator && (
+        (isAdministrator || item.customer_email === currentUser?.email) && (
           <Link to={`/reviewandrating/${item.id_review}/edit`}>
             <Button size="sm" variant="primary">Edit</Button>
           </Link>

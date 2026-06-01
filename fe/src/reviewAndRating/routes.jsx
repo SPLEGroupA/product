@@ -28,7 +28,7 @@ const reviewAndRatingRoutes = [
 {
     path: "/reviewandrating/:id_review/edit",
     element: (
-      <RequireAuth permissionNeeded="administrator">
+      <RequireAuth>
         <EditReviewAndRatingPage />
       </RequireAuth>
     ),

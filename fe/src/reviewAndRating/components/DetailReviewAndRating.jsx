@@ -7,8 +7,9 @@ import { FiArrowLeft } from "react-icons/fi";
 import deleteReviewAndRating from "../services/deleteReviewAndRating";
 
 const DetailReviewAndRating = ({ data = {} }) => {
-  const { checkPermission } = useAuth();
+  const { checkPermission, currentUser } = useAuth();
   const isAdministrator = checkPermission("administrator");
+  const canManage = isAdministrator || data.customer_email === currentUser?.email;
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = React.useState(false);
 
@@ -34,7 +35,12 @@ const DetailReviewAndRating = ({ data = {} }) => {
           { id: "tanggalReview", label: "Tanggal Review", featureName: "tanggal_review" },
         ]}
         itemsEvents={[
-          isAdministrator && <Button variant="secondary" onClick={() => setShowDeleteModal(true)}>Delete</Button>,
+          canManage && (
+            <Link to={`/reviewandrating/${data.id_review}/edit`}>
+              <Button variant="primary">Edit</Button>
+            </Link>
+          ),
+          canManage && <Button variant="secondary" onClick={() => setShowDeleteModal(true)}>Delete</Button>,
         ]}
         itemsModals={[
           <Modal isShow={showDeleteModal} title="Konfirmasi Hapus Review">

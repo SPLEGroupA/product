@@ -7,8 +7,9 @@ import { FiArrowLeft } from "react-icons/fi";
 import deleteWishlist from "../services/deleteWishlist";
 
 const DetailWishlist = ({ data = {} }) => {
-  const { checkPermission } = useAuth();
+  const { checkPermission, currentUser } = useAuth();
   const isAdministrator = checkPermission("administrator");
+  const canManage = isAdministrator || data.customer_email === currentUser?.email;
   const navigate = useNavigate();
   const [showDeleteModal, setShowDeleteModal] = React.useState(false);
 
@@ -32,7 +33,12 @@ const DetailWishlist = ({ data = {} }) => {
           { id: "tanggalDitambahkan", label: "Tanggal Ditambahkan", featureName: "tanggal_ditambahkan" },
         ]}
         itemsEvents={[
-          isAdministrator && <Button variant="secondary" onClick={() => setShowDeleteModal(true)}>Delete</Button>,
+          canManage && (
+            <Link to={`/wishlist/${data.id_wishlist}/edit`}>
+              <Button variant="primary">Edit</Button>
+            </Link>
+          ),
+          canManage && <Button variant="secondary" onClick={() => setShowDeleteModal(true)}>Delete</Button>,
         ]}
         itemsModals={[
           <Modal isShow={showDeleteModal} title="Konfirmasi Hapus Wishlist">

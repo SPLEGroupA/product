@@ -5,12 +5,17 @@ import { Button, InputField, SelectionField, TextAreaField } from "@/commons/com
 import * as Layouts from "@/commons/layouts";
 import cleanFormData from "@/commons/utils/cleanFormData";
 import { notifyError, notifySuccess } from "@/commons/utils/toaster";
+import { useAuth } from "@/commons/auth";
 import updateReviewAndRating from "../services/updateReviewAndRating";
 import getListKatalogProduk from "@/katalogProduk/services/getListKatalogProduk";
 
 const ratingOptions = [1, 2, 3, 4, 5].map((value) => ({ id: String(value), label: `${value} Bintang` }));
 
 const FormEditReviewAndRating = ({ reviewAndRatingData = {} }) => {
+  const { checkPermission, currentUser } = useAuth();
+  const isAdministrator = checkPermission("administrator");
+  const lockedCustomerEmail = isAdministrator ? "" : currentUser?.email || reviewAndRatingData?.customer_email || "";
+  const lockedFieldClass = "cursor-not-allowed border-slate-400 bg-slate-200 font-semibold text-slate-800 opacity-100";
   const [produkOptions, setProdukOptions] = React.useState([]);
   const navigate = useNavigate();
   const { control, handleSubmit } = useForm();
@@ -23,7 +28,12 @@ const FormEditReviewAndRating = ({ reviewAndRatingData = {} }) => {
   }, []);
 
   const submit = (data) => {
-    updateReviewAndRating(cleanFormData({ ...data, id_review: reviewAndRatingData?.id_review, rating: Number(data.rating) }))
+    updateReviewAndRating(cleanFormData({
+      ...data,
+      id_review: reviewAndRatingData?.id_review,
+      customer_email: isAdministrator ? data.customer_email : lockedCustomerEmail,
+      rating: Number(data.rating),
+    }))
       .then(() => {
         notifySuccess("Review berhasil diperbarui!");
         navigate("/reviewandrating");
@@ -49,7 +59,16 @@ const FormEditReviewAndRating = ({ reviewAndRatingData = {} }) => {
           <TextAreaField label="Komentar" placeholder="Tulis review singkat" fieldState={fieldState} {...field} />
         )} />,
         <Controller key="customer_email" name="customer_email" control={control} defaultValue={reviewAndRatingData?.customer_email ?? ""} render={({ field, fieldState }) => (
-          <InputField type="email" label="Email Customer" placeholder="contoh@email.com" fieldState={fieldState} {...field} />
+          <InputField
+            type="email"
+            label="Email Customer"
+            placeholder="contoh@email.com"
+            fieldState={fieldState}
+            {...field}
+            value={isAdministrator ? field.value : lockedCustomerEmail}
+            readOnly={!isAdministrator}
+            className={!isAdministrator ? lockedFieldClass : ""}
+          />
         )} />,
         <Controller key="tanggal_review" name="tanggal_review" control={control} defaultValue={reviewAndRatingData?.tanggal_review ?? ""} render={({ field, fieldState }) => (
           <InputField type="date" label="Tanggal Review" fieldState={fieldState} {...field} />

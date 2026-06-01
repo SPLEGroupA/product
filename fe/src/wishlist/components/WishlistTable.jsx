@@ -7,7 +7,7 @@ import * as Layouts from "@/commons/layouts";
 import { FiExternalLink } from "react-icons/fi";
 
 const WishlistTable = ({ listWishlist = [], productLookup = {} }) => {
-  const { checkPermission } = useAuth();
+  const { checkPermission, currentUser } = useAuth();
   const isAdministrator = checkPermission("administrator");
   const navigate = useNavigate();
   const items = listWishlist.map((item) => ({
@@ -41,7 +41,7 @@ const WishlistTable = ({ listWishlist = [], productLookup = {} }) => {
         <Link to={`/wishlist/${item.id_wishlist}`}>
           <Button size="sm" variant="primary">Detail</Button>
         </Link>,
-        isAdministrator && (
+        (isAdministrator || item.customer_email === currentUser?.email) && (
           <Link to={`/wishlist/${item.id_wishlist}/edit`}>
             <Button size="sm" variant="primary">Edit</Button>
           </Link>
