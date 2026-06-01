@@ -1,4 +1,4 @@
--- Demo seed for Akiba Reserve: catalog deltas, review-rating, and wishlist.
+-- Demo seed for AniShelf: catalog deltas, review-rating, and wishlist.
 -- Idempotent: safe to run multiple times after Hibernate creates the tables.
 
 INSERT INTO katalogproduk_comp (id_produk, nama, harga, kategori, deskripsi, stok, gambar_url, objectName)
@@ -154,7 +154,7 @@ VALUES
   (
     '66666666-6666-4666-8666-666666666666',
     '11111111-1111-4111-8111-111111111111',
-    'customer@akibareserve.test',
+    'customer@anishelf.test',
     5,
     'Detail figure rapi dan cocok untuk koleksi meja.',
     '2026-06-01',
@@ -163,7 +163,7 @@ VALUES
   (
     '77777777-7777-4777-8777-777777777777',
     '44444444-4444-4444-8444-444444444444',
-    'customer@akibareserve.test',
+    'customer@anishelf.test',
     4,
     'Edisi event menarik, harga lumayan tinggi tapi tampilannya premium.',
     '2026-06-01',
@@ -194,14 +194,14 @@ VALUES
   (
     '88888888-8888-4888-8888-888888888888',
     '11111111-1111-4111-8111-111111111111',
-    'customer@akibareserve.test',
+    'customer@anishelf.test',
     '2026-06-01',
     'tokoonlineanimepl.wishlist.core.model.WishlistImpl'
   ),
   (
     '99999999-9999-4999-8999-999999999999',
     '55555555-5555-4555-8555-555555555555',
-    'customer@akibareserve.test',
+    'customer@anishelf.test',
     '2026-06-01',
     'tokoonlineanimepl.wishlist.core.model.WishlistImpl'
   )

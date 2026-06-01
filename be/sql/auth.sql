@@ -1,10 +1,10 @@
--- Demo auth seed for Akiba Reserve.
+-- Demo auth seed for AniShelf.
 -- Password for both accounts: password123
 
 INSERT INTO auth_user_comp (id) VALUES ('b097505f-be60-414b-83a8-cf4f44bc30ed') ON CONFLICT DO NOTHING;
 
 INSERT INTO auth_user_impl (id, allowedPermissions, name, email)
-VALUES ('b097505f-be60-414b-83a8-cf4f44bc30ed', '', 'Akiba Reserve Admin', 'admin@akibareserve.test')
+VALUES ('b097505f-be60-414b-83a8-cf4f44bc30ed', '', 'AniShelf Admin', 'admin@anishelf.test')
 ON CONFLICT (id) DO UPDATE SET
   allowedPermissions = EXCLUDED.allowedPermissions,
   name = EXCLUDED.name,
@@ -44,7 +44,7 @@ ON CONFLICT (id) DO UPDATE SET
 INSERT INTO auth_user_comp (id) VALUES ('c6db0e0d-8d9c-4e26-9f1d-f2a2a7506cc1') ON CONFLICT DO NOTHING;
 
 INSERT INTO auth_user_impl (id, allowedPermissions, name, email)
-VALUES ('c6db0e0d-8d9c-4e26-9f1d-f2a2a7506cc1', '', 'Demo Customer', 'customer@akibareserve.test')
+VALUES ('c6db0e0d-8d9c-4e26-9f1d-f2a2a7506cc1', '', 'Demo Customer', 'customer@anishelf.test')
 ON CONFLICT (id) DO UPDATE SET
   allowedPermissions = EXCLUDED.allowedPermissions,
   name = EXCLUDED.name,
