@@ -58,18 +58,6 @@ addMenu({
         label: 'Semua Produk',
         permission: '',
       },
-      {
-        id: '_S1GPBV0CEfGELYfcAyZ6kQ',
-        route: '/katalogprodukeksklusif',
-        label: 'Produk Eksklusif',
-        permission: '',
-      },
-      {
-        id: '_S1GPCF0CEfGELYfcAyZ6kQ',
-        route: '/katalogprodukpreowned',
-        label: 'Produk Pre-Owned',
-        permission: '',
-      },
     ],
 })
 
@@ -85,6 +73,14 @@ addMenu({
 	id: 'wishlist',
 	route: '/wishlist',
     label: 'Wishlist',
+    permission: '',
+	subMenus: [],
+})
+
+addMenu({
+	id: 'pre-order',
+	route: '/preorder',
+    label: 'Pre-Order',
     permission: '',
 	subMenus: [],
 })

@@ -16,7 +16,7 @@ repositories {
 sourceSets {
     main {
         java {
-            srcDirs = ['tokoonlineanimepl.product.katalogreviewratingwishlist']
+            srcDirs = ['tokoonlineanimepl.product.core']
         }
     }
 }
@@ -44,8 +44,8 @@ dependencies {
 
 }
 
-def jarsDirFile = file('tokoonlineanimepl.product.katalogreviewratingwishlist')
-def jarFile = file('tokoonlineanimepl.product.katalogreviewratingwishlist/Katalogreviewratingwishlist.jar')
+def jarsDirFile = file('tokoonlineanimepl.product.core')
+def jarFile = file('tokoonlineanimepl.product.core/Core.jar')
 def jf = new java.util.jar.JarFile(jarFile)
 def mainCls = jf.manifest?.mainAttributes?.getValue('Main-Class')
 
@@ -62,7 +62,7 @@ file('hibernate.properties').withReader { reader ->
 }
 def dbUser = hibernateProperties.getProperty('hibernate.connection.username')
 def dbPass = hibernateProperties.getProperty('hibernate.connection.password')
-def dbName = "tokoonlineanimepl_product_katalogreviewratingwishlist"
+def dbName = "tokoonlineanimepl_product_core"
 
 // === 1. CREATE DATABASE ===
 task createDB(type: Exec) {

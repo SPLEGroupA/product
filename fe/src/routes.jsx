@@ -7,8 +7,7 @@ import homeRoutes from "@/home/routes";
 import katalogProdukRoutes from "@/katalogProduk/routes";
 import wishlistRoutes from "@/wishlist/routes";
 import reviewAndRatingRoutes from "@/reviewAndRating/routes";
-import katalogProdukEksklusifRoutes from "@/katalogProdukEksklusif/routes";
-import katalogProdukPreOwnedRoutes from "@/katalogProdukPreOwned/routes";
+import preOrderRoutes from "@/preOrder/routes";
 
 const GlobalRoutes = () => {
   const router = useRoutes([
@@ -20,8 +19,7 @@ const GlobalRoutes = () => {
 	...katalogProdukRoutes, 
 	...wishlistRoutes,
 	...reviewAndRatingRoutes,
-	...katalogProdukEksklusifRoutes, 
-	...katalogProdukPreOwnedRoutes, 
+	...preOrderRoutes,
   ])
   return router
 }

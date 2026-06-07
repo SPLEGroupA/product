@@ -4,7 +4,7 @@ import HeaderContext from '@/commons/components/Header/HeaderContext';
 
 const LandingPage = () => {
   const { setTitle } = useContext(HeaderContext);
-  useEffect(() => setTitle("AniShelf"), []);
+  useEffect(() => setTitle("Anime Core"), []);
 
   return (
     <div className="landing-page">

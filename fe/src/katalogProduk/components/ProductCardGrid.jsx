@@ -99,7 +99,7 @@ const ProductCardGrid = ({
           const showCustomerActions = enableCustomerActions && isAuthenticated && !isAdministrator;
           const showEdit = isAdministrator;
           const actionGridClass =
-            showCustomerActions ? "grid-cols-[1fr_1fr_1fr]" : showEdit ? "grid-cols-2" : "grid-cols-1";
+            showCustomerActions ? "grid-cols-2 sm:grid-cols-4" : showEdit ? "grid-cols-2" : "grid-cols-1";
 
           return (
             <article
@@ -158,6 +158,11 @@ const ProductCardGrid = ({
                   {showCustomerActions && (
                     <Link className="min-w-0" to={`/reviewandrating/add?produk_ref=${product.base_id_produk ?? product.id_produk}`}>
                       <Button className="w-full px-2" size="sm" variant="secondary">Review</Button>
+                    </Link>
+                  )}
+                  {showCustomerActions && (
+                    <Link className="min-w-0" to={`/preorder/add?produk_ref=${product.base_id_produk ?? product.id_produk}`}>
+                      <Button className="w-full px-2" size="sm" variant="primary">Pre-Order</Button>
                     </Link>
                   )}
                   {showEdit && (

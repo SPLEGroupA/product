@@ -147,6 +147,13 @@ const ProductDetailView = ({
                     </Button>
                   </Link>
                 )}
+                {showCustomerActions && (
+                  <Link to={`/preorder/add?produk_ref=${data.base_id_produk ?? data.id_produk}`}>
+                    <Button size="sm" variant="primary">
+                      Pre-Order
+                    </Button>
+                  </Link>
+                )}
                 {isAdministrator && (
                   <>
                     <Link to={`${basePath}/${data.id_produk}/edit`}>
